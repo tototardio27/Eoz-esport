@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Paiement sécurisé</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- SDK PayPal -->
+  <script
+    src="https://www.paypal.com/sdk/js?client-id=AezBf-0YvxLhIYUHFUAp2cYkDjTWvXrPeW5ubGADtU9kywtirNm2ejYWtmfObUZqbNcAjDY_Dc6HYNau&currency=EUR"></script>
+  <style>
+    /* Background animé */
+    body {
+      background: linear-gradient(135deg, #6b73ff, #000dff, #ff5ca2, #ffc371);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+    }
+
+    @keyframes gradientBG {
+      0% {
+        background-position: 0% 50%;
+      }
+
+      50% {
+        background-position: 100% 50%;
+      }
+
+      100% {
+        background-position: 0% 50%;
+      }
+    }
+
+    /* Animation des étapes */
+    .fade-slide {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.5s ease-out;
+    }
+
+    .fade-slide.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Boutons */
+    .btn-animated {
+      transition: all 0.3s ease;
+    }
+
+    .btn-animated:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px rgba(255, 255, 255, 0.6);
+    }
+
+    /* Input focus */
+    input:focus,
+    select:focus {
+      box-shadow: 0 0 10px rgba(99, 102, 241, 0.6);
+      border-color: #6366f1;
+    }
+
+    /* Erreur animation */
+    .error-anim {
+      animation: shake 0.3s ease;
+    }
+
+    @keyframes shake {
+
+      0%,
+      100% {
+        transform: translateX(0);
+      }
+
+      25% {
+        transform: translateX(-5px);
+      }
+
+      50% {
+        transform: translateX(5px);
+      }
+
+      75% {
+        transform: translateX(-5px);
+      }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-6 relative overflow-hidden">
+
+  <!-- Bouton retour -->
+  <a href="EOZShop.html"
+    class="absolute top-6 left-6 bg-white text-indigo-700 border border-indigo-600 px-4 py-2 rounded-xl shadow hover:bg-indigo-50 transition">
+    ← Retour
+  </a>
+
+  <!-- Container principal -->
+  <div class="max-w-md w-full bg-white bg-opacity-90 rounded-2xl shadow-2xl overflow-hidden backdrop-blur-lg">
+
+    <!-- Header -->
+    <div class="bg-indigo-700 text-white p-6 relative overflow-hidden">
+      <h1 class="text-3xl font-bold tracking-wide">Paiement sécurisé</h1>
+      <p class="text-indigo-200 mt-1 text-sm">Transaction cryptée SSL</p>
+    </div>
+
+    <!-- Barre de progression -->
+    <div class="bg-gray-200 px-6 py-3 flex items-center justify-between">
+      <div class="flex-1 h-2 bg-gray-300 rounded-full overflow-hidden">
+        <div id="progress-bar" class="h-full bg-indigo-600 w-1/4 transition-all duration-500"></div>
+      </div>
+      <span id="step-label" class="ml-4 text-sm font-medium text-gray-700">Étape 1 sur 4</span>
+    </div>
+
+    <!-- Contenu -->
+    <div class="p-6 space-y-6">
+
+      <!-- Étape 1 -->
+      <form id="step-1" class="space-y-5 fade-slide show">
+        <label class="block">
+          <span class="text-sm font-semibold text-gray-700">Prénom</span>
+          <input type="text" id="first-name" required
+            class="mt-1 w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none transition"
+            placeholder="Votre prénom" />
+        </label>
+
+        <label class="block">
+          <span class="text-sm font-semibold text-gray-700">Nom de famille</span>
+          <input type="text" id="last-name" required
+            class="mt-1 w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none transition"
+            placeholder="Votre nom" />
+        </label>
+
+        <label class="block">
+          <span class="text-sm font-semibold text-gray-700">Adresse e-mail</span>
+          <input type="email" id="email" required
+            class="mt-1 w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none transition"
+            placeholder="exemple@email.com" />
+          <p id="email-error" class="text-red-500 text-sm mt-1 hidden">Veuillez entrer une adresse e-mail valide.</p>
+        </label>
+
+        <label class="block">
+          <span class="text-sm font-semibold text-gray-700">Numéro de téléphone</span>
+          <input type="tel" id="phone" required
+            class="mt-1 w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none transition"
+            placeholder="06 12 34 56 78" />
+          <p id="phone-error" class="text-red-500 text-sm mt-1 hidden">Veuillez entrer un numéro de téléphone valide.
+          </p>
+        </label>
+
+        <button type="submit" id="continue-btn"
+          class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-4 rounded-xl shadow hover:shadow-lg transition duration-200 btn-animated">
+          Continuer
+        </button>
+      </form>
+
+      <!-- Étape 2 -->
+      <div id="step-2" class="hidden fade-slide space-y-4">
+        <h2 class="text-xl font-bold text-gray-800 text-center">Récapitulatif</h2>
+        <p class="text-lg font-medium text-gray-700 text-center">
+          Produit : <span id="recap-ticket" class="font-semibold">Accès 1 Jour</span>
+        </p>
+        <p class="text-lg font-bold text-gray-800 text-center">
+          Montant à payer : <span id="recap-price" class="text-2xl text-indigo-700 font-extrabold">10 €</span>
+        </p>
+        <button onclick="goToStep(3)"
+          class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-4 rounded-xl shadow hover:shadow-lg transition duration-200 btn-animated">
+          Continuer vers le paiement
+        </button>
+        <button onclick="goToStep(1)"
+          class="w-full bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold py-3 px-4 rounded-xl shadow transition duration-200 btn-animated">
+          Retour
+        </button>
+      </div>
+
+      <!-- Étape 3 : Paiement réel -->
+      <div id="step-3" class="hidden fade-slide space-y-4">
+        <h2 class="text-xl font-bold text-gray-800 text-center">Paiement</h2>
+        <p class="text-center text-gray-600">Merci de finaliser votre paiement de <span id="paypal-amount"
+            class="font-semibold">10 €</span>.</p>
+        <div id="paypal-button-container" class="flex justify-center mt-4"></div>
+        <button onclick="goToStep(2)"
+          class="w-full bg-gray-300 hover:bg-gray-400 text-gray-800 font-semibold py-3 px-4 rounded-xl shadow transition duration-200 mt-4 btn-animated">
+          Retour
+        </button>
+      </div>
+
+      <!-- Étape 4 : Confirmation -->
+      <div id="step-4" class="hidden fade-slide space-y-4 text-center relative">
+        <h2 class="text-2xl font-bold text-green-600">✅ Paiement confirmé !</h2>
+        <p id="confirmation-message" class="text-gray-700 text-lg">
+          Merci pour votre paiement. Votre transaction a été effectuée avec succès.
+        </p>
+        <p class="text-gray-600 text-md">
+          Une confirmation a été envoyée à : <span id="confirmed-email" class="font-semibold"></span>
+        </p>
+        <div class="mt-6">
+          <a href="index.html"
+            class="w-full md:w-1/2 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 px-4 rounded-xl shadow transition duration-200 btn-animated">
+            Retour à l'acceuil
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      /* ⭐⭐⭐ AJOUT IMPORTANT — RÉCUPÉRATION DU PANIER ⭐⭐⭐ */
+      let cartTotal = localStorage.getItem("cartTotal") || "0";
+
+      // Mise à jour affichage
+      document.getElementById("recap-price").textContent = cartTotal + " €";
+      document.getElementById("paypal-amount").textContent = cartTotal + " €";
+
+      /* ⚡ Système existant */
+      let currentStep = 1;
+      let userEmail = "";
+      let userPhone = "";
+      const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxgRloVym24F-C2yflKrm2yTxsJuJwe9dG-0SCZS-9FSZmw90lPquWCiaM2ijRA1ptx/exec";
+
+      window.goToStep = function (step) {
+        for (let i = 1; i <= 4; i++) {
+          const el = document.getElementById(`step-${i}`);
+          el.classList.add('hidden');
+          el.classList.remove('show');
+        }
+        const stepEl = document.getElementById(`step-${step}`);
+        stepEl.classList.remove('hidden');
+        setTimeout(() => stepEl.classList.add('show'), 50);
+        currentStep = step;
+        const percents = ['25%', '50%', '75%', '100%'];
+        document.getElementById('progress-bar').style.width = percents[step - 1];
+        document.getElementById('step-label').innerText = `Étape ${step} sur 4`;
+      };
+
+      function validateStep1() {
+        const email = document.getElementById('email').value.trim();
+        const phone = document.getElementById('phone').value.trim();
+        const firstName = document.getElementById('first-name').value.trim();
+        const lastName = document.getElementById('last-name').value.trim();
+        const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        const phoneClean = phone.replace(/\D/g, '');
+        const phoneValid = /^\d{10}$/.test(phoneClean);
+
+        document.getElementById('email-error').classList.toggle('hidden', emailValid);
+        document.getElementById('phone-error').classList.toggle('hidden', phoneValid);
+
+        if (emailValid && phoneValid && firstName && lastName) {
+          userEmail = email;
+          userPhone = phoneClean;
+
+          localStorage.setItem("firstName", firstName);
+          localStorage.setItem("lastName", lastName);
+          localStorage.setItem("email", email);
+          localStorage.setItem("phone", userPhone);
+
+          goToStep(2);
+          return true;
+        }
+        return false;
+      }
+
+      document.getElementById('step-1').addEventListener('submit', function (e) {
+        e.preventDefault();
+        validateStep1();
+      });
+
+      /* ⭐⭐⭐ MODIFICATION PAYPAL — PRIX DYNAMIQUE ⭐⭐⭐ */
+      paypal.Buttons({
+        createOrder: function (data, actions) {
+          return actions.order.create({
+            purchase_units: [{
+              amount: { value: cartTotal }
+            }]
+          });
+        },
+
+        onApprove: function (data, actions) {
+          return actions.order.capture().then(function (details) {
+            goToStep(4);
+
+            document.getElementById("confirmation-message").innerText =
+              `Merci ${localStorage.getItem("firstName")}, votre paiement a été effectué avec succès !`;
+
+            document.getElementById("confirmed-email").innerText =
+              localStorage.getItem("email");
+
+            /* ⭐ AJOUT amountPaid envoyé au Google Script */
+            fetch(GOOGLE_SCRIPT_URL, {
+              method: "POST",
+              mode: "no-cors",
+              body: JSON.stringify({
+                email: userEmail,
+                firstName: localStorage.getItem("firstName"),
+                lastName: localStorage.getItem("lastName"),
+                phone: userPhone,
+                amountPaid: cartTotal   // ⭐⭐⭐ IMPORTANT
+              }),
+              headers: { "Content-Type": "application/json" }
+            });
+
+          });
+        }
+      }).render('#paypal-button-container');
+
+    });
+  </script>
+
+</body>
+
+</html>

@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Esport Club - Nos Champions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Orbitron:wght@600;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* Fond animé coloré avec overlay */
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #fff;
+            overflow-x: hidden;
+            position: relative;
+            margin: 0;
+            min-height: 100vh;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ff6ec7, #3b82f6, #22c55e, #facc15);
+            background-size: 300% 300%;
+            animation: slowGradient 120s ease infinite;
+            z-index: -2;
+        }
+
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 10, 10, 0.4);
+            z-index: -1;
+        }
+
+        @keyframes slowGradient {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        /* Titres avec bordure centrés */
+        .section-title {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border: 2px solid #00eaff;
+            border-radius: 12px;
+            font-family: 'Orbitron', sans-serif;
+            text-shadow: 0 0 15px #00eaff;
+            letter-spacing: 3px;
+            background: rgba(0, 0, 0, 0.2);
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        /* Cartes des joueurs */
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(14px);
+            transition: .35s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.4);
+        }
+
+        /* Boutons */
+        .btn-modern {
+            background: linear-gradient(90deg, #007aff, #00eaff);
+            padding: .9rem 2.2rem;
+            border-radius: 9999px;
+            font-weight: 700;
+            transition: .3s;
+            letter-spacing: 1px;
+        }
+
+        .btn-modern:hover {
+            transform: scale(1.07);
+            box-shadow: 0 0 22px #00eaff;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HERO BANNER -->
+    <section class="max-w-6xl mx-auto text-center mt-20 px-6">
+        <h2 class="section-title text-cyan-300 text-4xl md:text-5xl mx-auto">Nos Champions</h2>
+        <p class="text-gray-300 max-w-2xl mx-auto text-lg">
+            Découvrez nos meilleurs joueurs, nos équipes et les jeux qui façonnent notre identité esportive.
+        </p>
+    </section>
+
+    <!-- FORTNITE SECTION -->
+    <section class="max-w-7xl mx-auto mt-24 px-6 text-center">
+        <h2 class="section-title text-cyan-300 text-4xl md:text-5xl mx-auto">Fortnite</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+            <div class="card p-8 rounded-2xl text-center">
+                <img src="https://via.placeholder.com/160" class="w-40 h-40 rounded-full mx-auto mb-4 border-2 border-cyan-400">
+                <h3 class="text-2xl font-semibold">PlayerOne</h3>
+                <p class="text-gray-300 mb-6">Élite builder • Sniper • PC</p>
+                <a href="#" class="btn-modern inline-block mt-4">Voir le profil</a>
+            </div>
+            <div class="card p-8 rounded-2xl text-center">
+                <img src="https://via.placeholder.com/160" class="w-40 h-40 rounded-full mx-auto mb-4 border-2 border-cyan-400">
+                <h3 class="text-2xl font-semibold">ShadowKing</h3>
+                <p class="text-gray-300 mb-6">Builder rapide • Console</p>
+                <a href="#" class="btn-modern inline-block mt-4">Voir le profil</a>
+            </div>
+            <div class="card p-8 rounded-2xl text-center">
+                <img src="https://via.placeholder.com/160" class="w-40 h-40 rounded-full mx-auto mb-4 border-2 border-cyan-400">
+                <h3 class="text-2xl font-semibold">StormBreaker</h3>
+                <p class="text-gray-300 mb-6">Stratège • Coordination</p>
+                <a href="#" class="btn-modern inline-block mt-4">Voir le profil</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ROCKET LEAGUE SECTION -->
+    <section class="max-w-7xl mx-auto mt-24 px-6 text-center">
+        <h2 class="section-title text-cyan-300 text-4xl md:text-5xl mx-auto">Rocket League</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+            <div class="card p-8 rounded-2xl text-center">
+                <img src="https://via.placeholder.com/160" class="w-40 h-40 rounded-full mx-auto mb-4 border-2 border-cyan-400">
+                <h3 class="text-2xl font-semibold">PlayerOne</h3>
+                <p class="text-gray-300 mb-6">Élite builder • Sniper • PC</p>
+                <a href="#" class="btn-modern inline-block mt-4">Voir le profil</a>
+            </div>
+            <div class="card p-8 rounded-2xl text-center">
+                <img src="https://via.placeholder.com/160" class="w-40 h-40 rounded-full mx-auto mb-4 border-2 border-cyan-400">
+                <h3 class="text-2xl font-semibold">ShadowKing</h3>
+                <p class="text-gray-300 mb-6">Builder rapide • Console</p>
+                <a href="#" class="btn-modern inline-block mt-4">Voir le profil</a>
+            </div>
+            <div class="card p-8 rounded-2xl text-center">
+                <img src="https://via.placeholder.com/160" class="w-40 h-40 rounded-full mx-auto mb-4 border-2 border-cyan-400">
+                <h3 class="text-2xl font-semibold">StormBreaker</h3>
+                <p class="text-gray-300 mb-6">Stratège • Coordination</p>
+                <a href="#" class="btn-modern inline-block mt-4">Voir le profil</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center mt-32 py-10 text-gray-400 text-sm">
+        © 2025 Esport Club — Tous droits réservés
+    </footer>
+
+</body>
+</html>

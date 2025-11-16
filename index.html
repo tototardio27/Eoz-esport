@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eoz-Esport</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            light: '#4f46e5',
+                            dark: '#7c3aed'
+                        },
+                        secondary: {
+                            light: '#10b981',
+                            dark: '#10b981'
+                        }
+                    },
+                    animation: {
+                        'spin-slow': 'spin 8s linear infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Canvas pour le fond animé -->
+    <canvas id="animatedBG"></canvas>
+
+    <style>
+        /* Fond animé derrière tout le contenu */
+        body {
+            position: relative;
+            overflow-x: hidden;
+            /* permet le scroll vertical normal */
+        }
+
+        #animatedBG {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            /* derrière tout */
+            background: #000;
+            /* fond noir */
+        }
+    </style>
+
+    <script>
+        const canvas = document.getElementById('animatedBG');
+        const ctx = canvas.getContext('2d');
+        let width = canvas.width = window.innerWidth;
+        let height = canvas.height = window.innerHeight;
+
+        const bubbles = [];
+        const bubbleCount = 80;
+
+        for (let i = 0; i < bubbleCount; i++) {
+            bubbles.push({
+                x: Math.random() * width,
+                y: Math.random() * height,
+                radius: 5 + Math.random() * 12,
+                speed: 0.05 + Math.random() * 0.30, // lent
+                alpha: 0.1 + Math.random() * 0.3 // discret mais visible
+            });
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, width, height);
+            bubbles.forEach(b => {
+                b.y -= b.speed;
+                if (b.y + b.radius < 0) b.y = height + b.radius;
+
+                ctx.beginPath();
+                ctx.arc(b.x, b.y, b.radius, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(50,50,50,${b.alpha})`; // gris foncé
+                ctx.fill();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        window.addEventListener('resize', () => {
+            width = canvas.width = window.innerWidth;
+            height = canvas.height = window.innerHeight;
+        });
+    </script>
+</head>
+
+<body class="bg-white dark:bg-gray-900 transition-colors duration-300">
+    <!-- Navigation -->
+    <nav
+        class="fixed w-full bg-white/80 dark:bg-gray-900/80 backdrop-blur-md z-50 border-b border-gray-200 dark:border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex-shrink-0 flex items-center">
+                    <span class="animated-gradient-text text-xl lg:text-3xl font-bold">
+                        EOZ-Esport
+                    </span>
+
+                    <style>
+                        .animated-gradient-text {
+                            background: linear-gradient(270deg, #4f46e5, #7c3aed, #10b981, #4f46e5);
+                            background-size: 600% 600%;
+                            -webkit-background-clip: text;
+                            background-clip: text;
+                            /* Version standard */
+                            -webkit-text-fill-color: transparent;
+                            color: transparent;
+                            /* fallback */
+                            animation: gradientMove 8s ease infinite;
+                        }
+
+                        @keyframes gradientMove {
+                            0% {
+                                background-position: 0% 50%;
+                            }
+
+                            50% {
+                                background-position: 100% 50%;
+                            }
+
+                            100% {
+                                background-position: 0% 50%;
+                            }
+                        }
+                    </style>
+                </div>
+
+                <!-- Liens du menu stylisés -->
+                <div class="hidden md:flex space-x-6">
+                    <a href="#home" class="nav-link transition-link">Accueil</a>
+                    <a href="#pricing" class="nav-link transition-link">Nos sponsors</a>
+                    <a href="#testimonials" class="nav-link transition-link">Staff</a>
+                    <a href="#contact" class="nav-link transition-link">Contact</a>
+                    <a href="EOZShop.html" class="nav-link transition-link">EOZ Shop</a>
+                </div>
+
+                <!-- Bouton de droite -->
+                <div class="flex items-center space-x-4">
+                    <button class="md:hidden text-gray-700 dark:text-gray-300">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                    </button>
+
+                    <button
+                        class="hidden md:block px-4 py-2 rounded-md bg-gradient-to-r from-primary-light to-primary-dark text-white font-medium shadow-md transition-link">
+                        Connexion
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <style>
+        /* --- Scrollbar --- */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #000000;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #0077ff;
+            border-radius: 10px;
+        }
+
+        .dark ::-webkit-scrollbar-thumb {
+            background: #4931a0;
+        }
+
+        /* --- Page fade --- */
+        body {
+            transition: opacity 0.6s ease-in-out;
+            opacity: 1;
+        }
+
+        body.fade-out {
+            opacity: 0;
+        }
+
+        /* --- Gradient text --- */
+        .gradient-text {
+            background: linear-gradient(90deg, #4f46e5, #7c3aed, #10b981);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* --- Nav links --- */
+        .nav-link {
+            position: relative;
+            font-weight: 500;
+            color: #374151;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .dark .nav-link {
+            color: #d1d5db;
+        }
+
+        .nav-link::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: -4px;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, #4f46e5, #7c3aed, #10b981);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            transform: translateX(-50%);
+            border-radius: 2px;
+        }
+
+        .nav-link:hover {
+            color: #4f46e5;
+        }
+
+        .dark .nav-link:hover {
+            color: #7c3aed;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link:focus-visible {
+            outline: 2px solid #7c3aed;
+            outline-offset: 3px;
+            border-radius: 4px;
+        }
+
+        /* --- Boutons principaux --- */
+        button {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        button:hover {
+            transform: scale(1.08);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+        }
+
+        /* --- Smooth link hover --- */
+        .transition-link {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+    </style>
+
+    <script>
+        // Fluidité pour tous les liens externes
+        document.querySelectorAll('.transition-link').forEach(link => {
+            link.addEventListener('click', function (e) {
+                if (link.getAttribute('href').startsWith('#')) return;
+                e.preventDefault();
+                document.body.classList.add('fade-out');
+                requestAnimationFrame(() => {
+                    setTimeout(() => {
+                        window.location.href = link.href;
+                    }, 500);
+                });
+            });
+        });
+
+        // Fade-in au chargement
+        document.addEventListener('DOMContentLoaded', () => {
+            document.body.style.opacity = 1;
+        });
+    </script>
+
+    <!-- Hero Section -->
+    <section id="home" class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto fade-in">
+        <div class="flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-12 md:mb-0">
+                <h1 class="text-4x1 md:text-5xl lg:text-5xl font-bold text-gray-900 dark:text-white mb-6">
+                    <span
+                        class="text-3xl font-bold bg-gradient-to-r from-blue-500 to-blue-500 bg-clip-text text-transparent">Qui
+                        sommes-nous ?</span>
+                </h1>
+                <p class="text-lg text-gray-600 dark:text-gray-400 mb-8 max-w-lg">
+                    🎉 Bienvenue sur le site de lynx ! 🎪
+                </p>
+            </div>
+
+            <div class="md:w-1/2 relative">
+                <div class="relative animate-float flex justify-center">
+                    <img src="IMG/Capture d'écran 2025-08-16 151133.png" alt="Logo Eoz" class="w-[400px] h-auto">
+                </div>
+            </div>
+        </div>
+        </div>
+    </section>
+
+    <!-- Logo Cloud -->
+    <section class="py-12 bg-gray-50 dark:bg-gray-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <p class="text-center text-gray-500 dark:text-gray-400 mb-8 font-medium">Nos réseaux</p>
+
+            <div class="flex flex-wrap justify-center gap-8 md:gap-16 items-center">
+                <a href="#####">
+                    <div class="h-12 grayscale hover:grayscale-0 transition">
+                        <img src="IMG/Instagram_logo_2016.svg" alt="logo instagram" class="h-full w-auto dark:invert">
+                    </div>
+                </a>
+                <div class="flex flex-wrap justify-center gap-8 md:gap-16 items-center">
+                    <a href="https://x.com/EOZesport">
+                        <div class="h-12 grayscale hover:grayscale-0 transition">
+                            <img src="IMG/twitter.png" alt="" class="h-full w-auto dark:invert">
+                        </div>
+                    </a>
+                    <div class="flex flex-wrap justify-center gap-8 md:gap-16 items-center">
+                        <a href="https://www.youtube.com/@eoz_esport">
+                            <div class="h-12 grayscale hover:grayscale-0 transition">
+                                <img src="IMG/youtube.png" alt="" class="h-full w-auto dark:invert">
+                            </div>
+                        </a>
+                        <div class="flex flex-wrap justify-center gap-8 md:gap-16 items-center">
+                            <a href="https://www.twitch.tv/eoz_tv">
+                                <div class="h-12 grayscale hover:grayscale-0 transition">
+                                    <img src="IMG/twitch.png" alt="" class="h-full w-auto dark:invert">
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+    </section>
+    <div style="height: 50px;"></div>
+    <!DOCTYPE html>
+    <html lang="fr">
+
+    <head>
+        <meta charset="UTF-8">
+        <title>Décompte</title>
+
+        <!-- Police futuriste -->
+        <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500&display=swap" rel="stylesheet">
+
+        <style>
+            :root {
+                --neon-green: #031324;
+                --neon-blue: #0c5bd3;
+                --neon-cyan: #143452;
+                --neon-pink: #ff007f;
+                --dark-bg: #050505;
+                --dark-card: #0b0b0b;
+                --text-color: #e0e0e0;
+            }
+
+            /* Corps général */
+            body {
+                background: radial-gradient(circle at center, #0a0a0a 0%, #000 100%);
+                color: var(--text-color);
+                font-family: 'Orbitron', sans-serif;
+                text-align: center;
+                padding-top: 50px;
+                margin: 0;
+                min-height: 100vh;
+            }
+
+            h1,
+            h2,
+            h3 {
+                color: var(--neon-green);
+                text-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-cyan);
+            }
+
+            h1 {
+                font-size: 2.2em;
+                margin-bottom: 1rem;
+            }
+
+            /* Bloc du décompte */
+            .countdown {
+                display: flex;
+                justify-content: center;
+                gap: 20px;
+                margin: 40px auto;
+                flex-wrap: wrap;
+                width: fit-content;
+                max-width: 90%;
+                padding: 30px;
+                border: 3px solid var(--neon-blue);
+                border-radius: 20px;
+                box-shadow: 0 0 25px var(--neon-green);
+                background-color: rgba(10, 10, 20, 0.6);
+                backdrop-filter: blur(6px);
+            }
+
+            /* Chaque unité de temps */
+            .time-unit {
+                background-color: var(--dark-card);
+                border: 2px solid var(--neon-cyan);
+                border-radius: 15px;
+                padding: 25px;
+                width: 120px;
+                box-shadow: 0 0 20px var(--neon-cyan);
+                transition: transform 0.3s ease, box-shadow 0.3s ease;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+                align-items: center;
+            }
+
+            .time-unit:hover {
+                transform: scale(1.08);
+                box-shadow: 0 0 25px var(--neon-green);
+            }
+
+            .number {
+                font-size: 3em;
+                font-weight: bold;
+                color: var(--neon-blue);
+                text-shadow: 0 0 15px var(--neon-green), 0 0 25px var(--neon-blue);
+            }
+
+            .label {
+                margin-top: 10px;
+                font-size: 1em;
+                color: var(--text-color);
+                text-shadow: 0 0 6px var(--neon-cyan);
+            }
+
+            /* Titres de section */
+            section h2 {
+                font-size: 2rem;
+                margin-bottom: 1rem;
+                text-shadow: 0 0 15px var(--neon-blue);
+            }
+
+            /* Cartes des DJ */
+            .dj-card {
+                background: linear-gradient(145deg, #111, #050505);
+                border: 1px solid var(--neon-cyan);
+                border-radius: 15px;
+                padding: 20px;
+                box-shadow: 0 0 20px rgba(7, 174, 196, 0.3);
+                transition: all 0.3s ease;
+            }
+
+            .dj-card:hover {
+                transform: scale(1.03);
+                border-color: var(--neon-green);
+                box-shadow: 0 0 25px var(--neon-green);
+            }
+
+            .dj-card h3 {
+                color: var(--neon-cyan);
+            }
+
+            .dj-card p {
+                color: #b3b3b3;
+            }
+
+            img {
+                border-radius: 10px;
+                border: 2px solid var(--neon-cyan);
+                box-shadow: 0 0 15px var(--neon-blue);
+            }
+        </style>
+    </head>
+
+    <body>
+
+        <h1 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">Prochain Tournoi dans</h1>
+        <div class="countdown">
+            <div class="time-unit">
+                <div class="number" id="days">0</div>
+                <div class="label">Jours</div>
+            </div>
+            <div class="time-unit">
+                <div class="number" id="hours">0</div>
+                <div class="label">Heures</div>
+            </div>
+            <div class="time-unit">
+                <div class="number" id="minutes">0</div>
+                <div class="label">Minutes</div>
+            </div>
+            <div class="time-unit">
+                <div class="number" id="seconds">0</div>
+                <div class="label">Secondes</div>
+            </div>
+        </div>
+
+        <script>
+            const targetDate = new Date("2027-09-06T18:00:00").getTime();
+
+            const countdown = setInterval(() => {
+                const now = new Date().getTime();
+                const distance = targetDate - now;
+
+                if (distance < 0) {
+                    clearInterval(countdown);
+                    document.querySelector(".countdown");
+                    return;
+                }
+
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                document.getElementById("days").textContent = days;
+                document.getElementById("hours").textContent = hours;
+                document.getElementById("minutes").textContent = minutes;
+                document.getElementById("seconds").textContent = seconds;
+            }, 1000);
+        </script>
+
+    </body>
+
+    </html>
+
+    <!-- Programme Section converti en grille de jeux -->
+    <div style="height: 100px;"></div>
+    <section id="jeux">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">JEUX DISPONIBLES</h2>
+            <p class="text-lg text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
+                Cliquez sur un jeu pour être redirigé.
+            </p>
+
+            <div style="height: 30px;"></div>
+
+            <!-- Grille des jeux -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+                <!-- JEU 1 -->
+                <a href="Fortnite.html" class="relative rounded-xl overflow-hidden h-48 group block">
+                    <img src="IMG/ecosystem-w-fn-1920x1080-6d0b8c3e74ff.jpg"
+                        class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                </a>
+
+                <!-- JEU 2 -->
+                <a href="#" class="relative rounded-xl overflow-hidden h-48 group block">
+                    <img src="IMG/rocketleague.jpg"
+                        class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                </a>
+
+                <!-- JEU 3 -->
+                <a href="#" class="relative rounded-xl overflow-hidden h-48 group block">
+                    <img src="IMG/91aCNirVbmL.png"
+                        class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                </a>
+
+                <!-- JEU 4 -->
+                <a href="#" class="relative rounded-xl overflow-hidden h-48 group block">
+                    <img src="IMG/2x1_NSwitchDS_Overwatch2_Season6_image1600w.png"
+                        class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+
+                </a>
+
+                <!-- JEU 5 -->
+                <a href="#" class="relative rounded-xl overflow-hidden h-48 group block">
+                    <img src="IMAGE-JEU-5.jpg"
+                        class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                </a>
+
+                <!-- JEU 6 -->
+                <a href="#" class="relative rounded-xl overflow-hidden h-48 group block">
+                    <img src="IMAGE-JEU-6.jpg"
+                        class="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Pricing Section -->
+    <section id="pricing" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
+                <span class="gradient-text">Nos sponsors</span>
+            </h2>
+            <p class="text-lg text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
+                Voici celles et ceux qui nous soutiennent pour organiser tout cela pour vous !
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto">
+            <!-- Entreprise 1 -->
+            <div
+                class="relative bg-white dark:bg-gray-800 rounded-xl shadow-xl overflow-hidden border-2 border-primary-light dark:border-primary-dark transform hover:-translate-y-2 transition">
+
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Nom entreprise</h3>
+                </div>
+
+                <div class="border-t border-gray-200 dark:border-gray-700 px-6 py-5 bg-gray-50 dark:bg-gray-700/50">
+                    <ul class="space-y-3">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-secondary-light dark:text-secondary-dark mr-3"></i>
+                            <img src="" alt="Logo Entreprise">
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-secondary-light dark:text-secondary-dark mr-3"></i>
+                            <span class="text-gray-600 dark:text-gray-300"></a></span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-secondary-light dark:text-secondary-dark mr-3"></i>
+                            <span class="text-gray-600 dark:text-gray-300"></span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-secondary-light dark:text-secondary-dark mr-3"></i>
+                            <span class="text-gray-600 dark:text-gray-300 "></span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-secondary-light dark:text-secondary-dark mr-3"></i>
+                            <span class="text-gray-600 dark:text-gray-300">Description de l'entreprise</span>
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-times text-gray-300 dark:text-gray-600 mr-3"></i>
+                            <span class="text-gray-400"></span>
+                        </li>
+                    </ul>
+                    <a href="#####"><button
+                            class="w-full py-3 px-6 rounded-lg bg-gradient-to-r from-primary-light to-primary-dark text-white font-medium hover:opacity-90 transition">
+                            En savoir plus</button></a>
+                </div>
+            </div>
+
+            <!-- Entreprise 2 -->
+            <div
+                class="relative bg-white dark:bg-gray-800 rounded-xl shadow-xl overflow-hidden border-2 border-primary-light dark:border-primary-dark transform hover:-translate-y-2 transition">
+
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Nom entreprise</h3>
+                </div>
+
+                <div class="border-t border-gray-200 dark:border-gray-700 px-6 py-5 bg-gray-50 dark:bg-gray-700/50">
+                    <ul class="space-y-3">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-secondary-light dark:text-secondary-dark mr-3"></i>
+                            <img src="" alt="Logo Entreprise">
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-secondary-light dark:text-secondary-dark mr-3"></i>
+                            <span class="text-gray-600 dark:text-gray-300"></a></span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-secondary-light dark:text-secondary-dark mr-3"></i>
+                            <span class="text-gray-600 dark:text-gray-300"></span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-secondary-light dark:text-secondary-dark mr-3"></i>
+                            <span class="text-gray-600 dark:text-gray-300 "></span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-secondary-light dark:text-secondary-dark mr-3"></i>
+                            <span class="text-gray-600 dark:text-gray-300">Description de l'entreprise</span>
+                        </li>
+                        <li class="flex items-center text-gray-400">
+                            <i class="fas fa-times text-gray-300 dark:text-gray-600 mr-3"></i>
+                            <span class="text-gray-400"></span>
+                        </li>
+                    </ul>
+                    <a href="#####"><button
+                            class="w-full py-3 px-6 rounded-lg bg-gradient-to-r from-primary-light to-primary-dark text-white font-medium hover:opacity-90 transition">
+                            En savoir plus</button></a>
+                </div>
+            </div>
+            <!-- Enterprise 3 -->
+            <div
+                class="relative bg-white dark:bg-gray-800 rounded-xl shadow-xl overflow-hidden border-2 border-primary-light dark:border-primary-dark transform hover:-translate-y-2 transition">
+
+                <div class="p-6">
+                    <h3 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">TERRACANNA</h3>
+                </div>
+
+                <div class="border-t border-gray-200 dark:border-gray-700 px-6 py-5 bg-gray-50 dark:bg-gray-700/50">
+                    <ul class="space-y-3">
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-secondary-light dark:text-secondary-dark mr-3"></i>
+                            <img src="" alt="Logo Entreprise">
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-secondary-light dark:text-secondary-dark mr-3"></i>
+                            <span class="text-gray-600 dark:text-gray-300"></span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-secondary-light dark:text-secondary-dark mr-3"></i>
+                            <span class="text-gray-600 dark:text-gray-300"></span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-secondary-light dark:text-secondary-dark mr-3"></i>
+                            <span class="text-gray-600 dark:text-gray-300"></span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-secondary-light dark:text-secondary-dark mr-3"></i>
+                            <span class="text-gray-600 dark:text-gray-300">CBD</span>
+                        </li>
+                        <li class="flex items-center">
+                            <i class="fas fa-check text-secondary-light dark:text-secondary-dark mr-3"></i>
+                            <span class="text-gray-600 dark:text-gray-300"></span>
+                        </li>
+                    </ul>
+                    <a href="#####"><button
+                            class="w-full py-3 px-6 rounded-lg bg-gradient-to-r from-primary-light to-primary-dark text-white font-medium hover:opacity-90 transition">
+                            En savoir plus</button></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="mt-12 text-center">
+            <p class="text-gray-600 dark:text-gray-400">
+                Besoin de nous contacter?👉​ <a href="#contact"
+                    class="text-primary-light dark:text-primary-dark font-medium hover:underline"> Nous contactez</a>
+            </p>
+        </div>
+    </section>
+    <div style="height: 50px;"></div>
+
+    <section id="testimonials" class="py-20 bg-gray-50 dark:bg-gray-800/50">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <div class="text-center mb-10">
+                <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white">
+                    <span class="gradient-text">Nos équipes partenaires</span>
+                </h2>
+                <p class="text-lg text-gray-600 dark:text-gray-400 mt-4">
+                    Nous collaborons avec certaines teams pour augmenter plus facilement et faire plus d'animations.
+                </p>
+            </div>
+
+            <!-- UNE SEULE CARTE CENTRÉE -->
+<div class="bg-white dark:bg-gray-800 rounded-xl p-10 shadow-xl mx-auto max-w-2xl">
+    <div class="flex items-center mb-6">
+        <div class="w-20 h-20 rounded-full overflow-hidden mr-6">
+            <img src="IMG/Capture d'écran 2025-08-16 151133.png" alt="Logo équipe"
+                 class="w-full h-full object-cover">
+        </div>
+        <div>
+            <h4 class="font-bold text-3xl text-gray-900 dark:text-white">Staff EOZ-Esport</h4>
+        </div>
+    </div>
+
+    <ul id="discord-staff" class="space-y-4 text-blue-400"></ul>
+
+    <script>
+        const ul = document.getElementById("discord-staff");
+
+        fetch("http://localhost:3000/api/staff")
+            .then(res => res.json())
+            .then(staff => {
+                staff.forEach(member => {
+                    const li = document.createElement("li");
+                    li.classList.add("flex", "items-center", "space-x-4");
+
+                    const img = document.createElement("img");
+                    img.src = member.avatar;
+                    img.alt = member.username;
+                    img.width = 50;
+                    img.height = 50;
+                    img.classList.add("rounded-full", "flex-shrink-0");
+
+                    const span = document.createElement("span");
+                    span.textContent = `${member.username} - ${member.role}`;
+                    span.classList.add("font-medium", "flex-1", "text-lg");
+
+                    li.appendChild(img);
+                    li.appendChild(span);
+
+                    ul.appendChild(li);
+                });
+            })
+            .catch(err => console.error("Erreur lors de la récupération du staff :", err));
+    </script>
+</div>
+
+                </div>
+
+            </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
+                Questions <span class="gradient-text">fréquentes</span>
+            </h2>
+            <p class="text-lg text-gray-600 dark:text-gray-400 max-w-3xl mx-auto">
+                Nous avons répondu aux questions les plus courantes pour vous aider.
+            </p>
+        </div>
+
+        <div class="max-w-4xl mx-auto">
+            <!-- FAQ Item 1 -->
+            <div class="mb-6 border-b border-gray-200 dark:border-gray-700 pb-6">
+                <button class="faq-toggle flex items-center justify-between w-full text-left">
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white">Comment puis-je commencer avec Nexus?
+                    </h3>
+                    <i class="fas fa-chevron-down text-gray-500 ml-4 transform transition duration-200"></i>
+                </button>
+                <p>...................................................</p>
+            </div>
+
+            <!-- FAQ Item 2 -->
+            <div class="mb-6 border-b border-gray-200 dark:border-gray-700 pb-6">
+                <button class="faq-toggle flex items-center justify-between w-full text-left">
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white">Quelle est la durée de l'essai gratuit?
+                    </h3>
+                    <i class="fas fa-chevron-down text-gray-500 ml-4 transform transition duration-200"></i>
+                </button>
+                <p>...................................................</p>
+            </div>
+
+            <!-- FAQ Item 3 -->
+            <div class="mb-6 border-b border-gray-200 dark:border-gray-700 pb-6">
+                <button class="faq-toggle flex items-center justify-between w-full text-left">
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white">Puis-je annuler à tout moment?</h3>
+                    <i class="fas fa-chevron-down text-gray-500 ml-4 transform transition duration-200"></i>
+                </button>
+                <p>...................................................</p>
+            </div>
+
+            <!-- FAQ Item 4 -->
+            <div class="mb-6 border-b border-gray-200 dark:border-gray-700 pb-6">
+                <button class="faq-toggle flex items-center justify-between w-full text-left">
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white">Comment sont protégées mes données?</h3>
+                    <i class="fas fa-chevron-down text-gray-500 ml-4 transform transition duration-200"></i>
+                </button>
+                <p>...................................................</p>
+            </div>
+
+            <!-- FAQ Item 5 -->
+            <div class="mb-6">
+                <button class="faq-toggle flex items-center justify-between w-full text-left">
+                    <h3 class="text-xl font-bold text-gray-900 dark:text-white">Quelles intégrations sont disponibles?
+                    </h3>
+                    <i class="fas fa-chevron-down text-gray-500 ml-4 transform transition duration-200"></i>
+                </button>
+                <p>...................................................</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 bg-gray-50 dark:bg-gray-800/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+            <!-- CENTRAGE DU FORMULAIRE -->
+            <div class="flex justify-center">
+                <div class="conteneur-formulaire bg-white dark:bg-gray-800 rounded-xl shadow-lg p-8 w-full max-w-lg">
+
+                    <!-- Bloc texte centré -->
+                    <div class="mb-6 text-center">
+                        <h2 class="text-2xl font-bold text-gray-900 dark:text-white">Contactez-nous</h2>
+                        <p class="text-gray-600 dark:text-gray-400">Vous avez des questions ?</p>
+                    </div>
+
+                    <!-- FORMULAIRE -->
+                    <form id="formulaireContact">
+                        <div class="bloc-champ">
+                            <label for="champIdentite"
+                                class="etiquette-champ block text-gray-700 dark:text-gray-300 font-medium mb-2">
+                                Identité
+                            </label>
+                            <input type="text" id="champIdentite" name="name" placeholder="Votre nom complet" required
+                                class="champ-texte w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-primary-light dark:focus:ring-primary-dark transition">
+                        </div>
+
+                        <div class="bloc-champ">
+                            <label for="champCourriel"
+                                class="etiquette-champ block text-gray-700 dark:text-gray-300 font-medium mb-2">
+                                Adresse e-mail
+                            </label>
+                            <input type="email" id="champCourriel" name="email" placeholder="Votre Adresse Email"
+                                required
+                                class="champ-texte w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-primary-light dark:focus:ring-primary-dark transition">
+                        </div>
+
+                        <div class="bloc-champ">
+                            <label for="champMessage"
+                                class="etiquette-champ block text-gray-700 dark:text-gray-300 font-medium mb-2">
+                                Message
+                            </label>
+                            <textarea id="champMessage" name="message" placeholder="Votre Question ?" required
+                                class="champ-zone w-full px-4 py-3 rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-primary-light dark:focus:ring-primary-dark transition"></textarea>
+                        </div>
+
+                        <button type="submit"
+                            class="bouton-envoi bg-primary text-white font-semibold px-6 py-3 rounded-lg hover:bg-primary-dark transition">
+                            Envoyer
+                        </button>
+                    </form>
+
+                    <p id="etatMessage" class="texte-retour mt-4 text-sm"></p>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        const formulaire = document.getElementById('formulaireContact');
+        const messageEtat = document.getElementById('etatMessage');
+
+        const urlScript = "https://script.google.com/macros/s/AKfycbz-ICVKaZJu7ABs-YQm6n87vO8_NLorxYdlRDB3f3Dnib5a5hOSUF3j1bLiQr2gmnq9aw/exec";
+
+        formulaire.addEventListener('submit', e => {
+            e.preventDefault();
+
+            const donnees = new FormData(formulaire);
+
+            fetch(urlScript, { method: 'POST', body: donnees })
+                .then(response => {
+                    messageEtat.innerText = "✅ Message envoyé avec succès !";
+                    formulaire.reset();
+                })
+                .catch(error => {
+                    messageEtat.innerText = "❌ Une erreur est survenue lors de l'envoi";
+                    console.error(error);
+                });
+        });
+    </script>
+    </div>
+    </section>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 text-gray-400 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="text-white text-lg font-bold mb-4">EOZ</h3>
+                    <p class="mb-4">
+                        La plateforme tout-en-un pour transformer vos idées en réalité numérique.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-twitter"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h3 class="text-white text-lg font-bold mb-4">Produit</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-white transition">Fonctionnalités</a></li>
+                        <li><a href="#" class="hover:text-white transition">Tarifs</a></li>
+                        <li><a href="#" class="hover:text-white transition">FAQ</a></li>
+                        <li><a href="#" class="hover:text-white transition">Documentation</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-white text-lg font-bold mb-4">Entreprise</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-white transition">À propos</a></li>
+                        <li><a href="#" class="hover:text-white transition">Blog</a></li>
+                        <li><a href="#" class="hover:text-white transition">Carrières</a></li>
+                        <li><a href="#" class="hover:text-white transition">Presse</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h3 class="text-white text-lg font-bold mb-4">Légal</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-white transition">Confidentialité</a></li>
+                        <li><a href="#" class="hover:text-white transition">Conditions</a></li>
+                        <li><a href="#" class="hover:text-white transition">Cookies</a></li>
+                        <li><a href="#" class="hover:text-white transition">RGPD</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-12 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p>© 2026 EOZ-Esport</p>
+                <div class="mt-4 md:mt-0">
+                    <select class="bg-gray-800 text-gray-400 px-3 py-2 rounded">
+                        <option>Français</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button id="back-to-top"
+        class="fixed bottom-8 right-8 bg-primary-light dark:bg-primary-dark text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg opacity-0 invisible transition-all">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Dark mode toggle
+        const themeToggle = document.getElementById('theme-toggle');
+        const html = document.documentElement;
+
+        if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            html.classList.add('dark');
+        } else {
+            html.classList.remove('dark');
+        }
+
+        themeToggle.addEventListener('click', () => {
+            html.classList.toggle('dark');
+            localStorage.setItem('theme', html.classList.contains('dark') ? 'dark' : 'light');
+
+            // Update the icon
+            const icon = themeToggle.querySelector('i');
+            if (html.classList.contains('dark')) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        });
+
+        // FAQ accordion
+        document.querySelectorAll('.faq-toggle').forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                const content = toggle.nextElementSibling;
+                const icon = toggle.querySelector('i');
+
+                // Toggle content
+                content.classList.toggle('hidden');
+
+                // Rotate icon
+                if (content.classList.contains('hidden')) {
+                    icon.classList.remove('rotate-180');
+                } else {
+                    icon.classList.add('rotate-180');
+                }
+            });
+        });
+
+        // Back to top button
+        const backToTopButton = document.getElementById('back-to-top');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.remove('opacity-0', 'invisible');
+                backToTopButton.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopButton.classList.remove('opacity-100', 'visible');
+                backToTopButton.classList.add('opacity-0', 'invisible');
+            }
+        });
+
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+
+        // Contact form submission
+        const contactForm = document.getElementById('contactForm');
+
+        contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+
+            // Get form values
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+
+            // Here you would typically send the form data to a server
+            // For this example, we'll just show an alert
+            alert(`Merci pour votre message, ${name}! Nous vous contacterons bientôt à l'adresse ${email}.`);
+
+            // Reset form
+            contactForm.reset();
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Mobile menu toggle (placeholder - would need more implementation)
+        document.querySelector('.md\\:hidden').addEventListener('click', () => {
+            alert('Menu mobile à implémenter');
+        });
+
+        // Animation on scroll
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.fade-in');
+
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.3;
+
+                if (elementPosition < screenPosition) {
+                    element.classList.add('animate-fadeIn');
+                }
+            });
+        }
+
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('load', animateOnScroll);
+    </script>
+</body>
+
+</html>
